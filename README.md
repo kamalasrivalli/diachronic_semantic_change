@@ -9,30 +9,30 @@ Method
 
 For each target word:
 
-1. Extract sentences containing the target word from both time periods.
-2. Sample up to 100 contexts from each period.
-3. Extract contextualized word representations using BERT (bert-base-uncased).
-4. Compare the semantic representations between the two periods using:
-5. Centroid-based semantic displacement
-6. K-means clustering
-7. Hierarchical clustering
-8. Evaluate the detected changes against the human-annotated gold scores using    Spearman rank correlation.
-9. Inspect representative contexts qualitatively to understand successful and unsuccessful cases.
+## Method
 
-Results
+- Centroid-based semantic displacement
+- Pairwise contextual displacement
+- K-means and hierarchical clustering
+- Cluster distribution analysis
+- Evaluation against human semantic-change scores using Spearman correlation
 
-The centroid-based displacement showed a positive correlation with the human annotations:
+## Results
 
-Spearman ρ = 0.367
-p = 0.025
+For English, pairwise contextual displacement consistently outperformed centroid displacement across 10 random seeds.
 
-Hierarchical clustering also showed a positive correlation:
+| Method | Mean Spearman ρ | SD |
+|---|---:|---:|
+| Centroid displacement | 0.379 | 0.033 |
+| Pairwise displacement | **0.543** | 0.016 |
 
-Spearman ρ = 0.301
-p = 0.071
+Pairwise displacement outperformed centroid displacement on **10/10 seeds**.
 
-A strong qualitative example was plane. Historical contexts primarily contained geometric uses such as inclined plane and horizontal plane, while modern contexts frequently referred to aircraft. This corresponds to its high human semantic-change score of approximately 0.882.
+For German, the same methodology produced the opposite ordering:
 
-Limitations
+| Method | Spearman ρ |
+|---|---:|
+| Centroid displacement | **0.492** |
+| Pairwise displacement | 0.348 |
 
-The results show that contextual embeddings can capture some patterns of semantic change, but the correlations are moderate. Words with multiple senses occurring in both periods can be difficult to distinguish using aggregate representations. For example, tip received a relatively high human-change score while showing comparatively low centroid displacement.
+This cross-lingual contrast suggests that the effectiveness of contextual representation methods may depend on properties of the language, corpus, and distribution of contextual usages.
